@@ -1,5 +1,7 @@
 <title>TODO Two To Four Words</title>
+<!-- part: head.html -->
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- end part -->
 <style>
 /* Layout: a schematic sheet (the stage) beside a narration column, with the step rail and timeline lanes under it; a side-by-side view carries the comparison.
    Look: plain, styles/plain.md. White paper, system fonts, slate for emphasis and never for "bad", orange for danger, deep slate for strong blocks,
@@ -468,6 +470,8 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
 @media (prefers-reduced-motion: reduce) {
   .scene *, .scene { animation: none !important; transition: none !important; }
 }
+/* part: style.css */
+/* end part */
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -487,9 +491,11 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
   <header class="top">
     <button class="dark-switch" id="dark-btn" type="button" role="switch" aria-checked="false" title="Dark mode (D)">Dark<span class="track"></span></button>
     <div class="title-block">
+      <!-- part: header.html -->
       <p class="eyebrow">TODO Project · TODO area · TODO API field or object</p>
       <h1>TODO A title that names the comparison</h1>
       <p class="lede">TODO The one concrete example, and what to watch while stepping through.</p>
+      <!-- end part -->
     </div>
     <div class="controls">
       <div class="tabs" id="tabs" role="tablist" aria-label="Flow"></div>
@@ -499,6 +505,7 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
   </header>
 
   <main>
+    <!-- part: intro.html -->
     <section id="view-intro" class="compare intro" aria-label="Background" hidden>
       <!-- learning mode only (INTRO set): a reading page before the walkthrough; delete the section in presentation mode -->
       <div class="cmp-head">
@@ -547,9 +554,11 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
         <button class="nav-btn" data-go="compare" type="button">Jump to Side by side</button>
       </div>
     </section>
+    <!-- end part -->
 
     <section id="view-walk" class="walk" aria-label="Step by step">
       <div class="stage">
+        <!-- part: scene.svg -->
         <svg id="scene" class="scene" viewBox="0 0 960 560" role="img" aria-label="TODO What the diagram shows at the current step">
           <rect width="960" height="560" fill="url(#grid)"/>
 
@@ -661,6 +670,7 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
           <g class="bug-mark" data-on="bug=1" transform="translate(458 340)"><circle r="11"/><path d="M-4 -4L4 4M4 -4L-4 4"/></g>
           <text class="bug-label" data-on="bug=1" x="478" y="344">TODO what goes wrong</text>
         </svg>
+        <!-- end part -->
       </div>
 
       <aside class="narr" aria-live="polite">
@@ -685,10 +695,15 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
       </nav>
 
       <div class="tl" id="tl" aria-hidden="true">
-        <p class="tl-note" id="tl-note">Schematic: widths show order and rough proportion, not measured time. Use ← → or Page Up / Page Down to step, F for full screen, D for dark mode<span id="yaml-hint" hidden>, Y for the objects' YAML</span>. The <em>Takes</em> line above the lanes says how long a step runs; hover a label for the full range. The chip under the step number carries the same text, coloured by what bounds it: grey waits on someone or something, blue is time the guest is frozen, purple scales with the data, teal is a limit or interval set in the code.</p>
+        <p class="tl-note" id="tl-note">Schematic: widths show order and rough proportion, not measured time. Use ← → or Page Up / Page Down to step, F for full screen, D for dark mode<span id="yaml-hint" hidden>, Y for the objects' YAML</span>.
+          <!-- part: takes-note.html -->
+          The <em>Takes</em> line above the lanes says how long a step runs; hover a label for the full range. The chip under the step number carries the same text, coloured by what bounds it: grey waits on someone or something, blue is time the guest is frozen, purple scales with the data, teal is a limit or interval set in the code.
+          <!-- end part -->
+        </p>
       </div>
     </section>
 
+    <!-- part: compare.html -->
     <section id="view-compare" class="compare" aria-label="Side by side" hidden>
       <div class="cmp-head">
         <h2>TODO The comparison in one line</h2>
@@ -769,6 +784,7 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
         <button class="nav-btn" data-go="before" type="button">TODO Old flow</button>
       </div>
     </section>
+    <!-- end part -->
 
     <section id="view-surface" class="surface" aria-label="API surface" hidden>
       <div class="cmp-head">
@@ -782,7 +798,9 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
   </main>
 
   <footer class="foot">
+    <!-- part: foot.html -->
     <p>Follows TODO-org/TODO-repo at <code>TODO-sha</code> (TODO date), TODO in releases vX.Y and later: <code>TODO path</code> (TODO component). TODO design doc, PR or ticket.</p>
+    <!-- end part -->
   </footer>
 </div>
 
@@ -803,6 +821,7 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
 
 <script>
 (() => {
+  // part: data.js
   const REPO = "https://github.com/TODO-org/TODO-repo/blob/TODO-sha/";
 
   const BASE = { guest: "running", writes: "base", held: "0", obj: "none", extra: "none", ctrl: "none", agent: "0", switch: "none", bug: "0" };
@@ -923,6 +942,7 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
       : ["none", ""]]
   ];
 
+  // end part
   const VIEWS = [...(INTRO ? ["intro"] : []), ...Object.keys(FLOWS), ...(COMPARE ? ["compare"] : []), ...(SURFACE ? ["surface"] : [])];
   const STATIC = { ...(INTRO && { intro: INTRO }), ...(COMPARE && { compare: COMPARE }), ...(SURFACE && { surface: SURFACE.label }) };
   document.querySelector(".page").dataset.mode = MODE;
@@ -1601,5 +1621,6 @@ body.drawer-open .page { padding-bottom: var(--drawer-h, var(--drawer-default));
     if (FLOWS[view]) step = Math.min(Math.max((Number(hashStep) || 1) - 1, 0), FLOWS[view].steps.length - 1);
   }
   render();
+  window.__page = { FLOWS, BASE, TEXT, LINES, TAGS, API, YAML, VIEWS, go };   // for scripts/check.js, and the console
 })();
 </script>

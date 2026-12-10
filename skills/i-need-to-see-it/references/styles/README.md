@@ -12,12 +12,13 @@ whichever style it wears.
 | `redhat.md` | Red Hat's expressive slide template, without the logo | `--style redhat` |
 | `<name>.md` | a style learned from a file the user brought | `--style <name>` once saved |
 
-`assets/template.html` ships in the plain style. Applying another one means
-replacing three things in the page, as the style file prescribes:
+`assets/template.html` ships in the plain style. Applying another one means adding
+three things to the page's parts, as the style file prescribes:
 
-1. the `:root { … }` token block at the top of the `<style>`;
+1. the `:root { … }` token block, at the top of `parts/style.css`, where it comes
+   after the template's and wins;
 2. the `:root[data-dark] { … }` block right under it, the same style's dark set;
-3. the font `<link>` lines in the head (none for a style on system fonts).
+3. the font `<link>` lines, in `parts/head.html` (none for a style on system fonts).
 
 Everything else follows the tokens. The only non-token item is the scene's `rx`
 attributes (6 px, soft corners): a style with square corners sets `--radius` and

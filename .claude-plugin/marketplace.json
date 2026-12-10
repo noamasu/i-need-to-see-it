@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "i-need-to-see-it",
-  "description": "Giving eyes to developers: interactive explainer pages built from the real code.",
+  "description": "Interactive explainer pages built from the real code.",
   "owner": {
     "name": "Noam Assouline"
   },

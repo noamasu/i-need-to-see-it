@@ -43,10 +43,10 @@ Red Hat Mono (code, labels, kickers). All three are on Google Fonts:
 ```
 
 Fallbacks: Helvetica Neue, Arial; ui-monospace, Menlo, Consolas. Add the three
-`<link>` lines right after the viewport meta at the top of the page.
+`<link>` lines right after the viewport meta at the top of the page (`parts/head.html`).
 
 Square corners: the template ships with soft corners, so also run
-`sed -i 's/ rx="6"/ rx="2"/g'` on the page.
+`sed -i 's/ rx="6"/ rx="2"/g'` on the page's scene (`parts/scene.svg`).
 
 ## Tokens
 

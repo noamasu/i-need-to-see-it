@@ -1,7 +1,7 @@
 {
   "name": "i-need-to-see-it",
   "version": "0.1.0",
-  "description": "See how code works: an interactive page of what talks to what, stepped through over time and built from the real code at a pinned ref.",
+  "description": "See how a feature works: an interactive page of what talks to what, stepped through over time and built from the real code at a pinned ref.",
   "author": {
     "name": "Noam Assouline",
     "url": "https://github.com/noamasu"
@@ -13,7 +13,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "I Need To See It",
-    "shortDescription": "See how the code works, step by step",
+    "shortDescription": "See how a feature works, step by step",
     "longDescription": "Turns any code path, feature, bug or manifest into an interactive explainer page built from the real code at a pinned ref: what talks to what, stepped through over time, with notes, code links, a side-by-side view and the full API surface.",
     "developerName": "Noam Assouline",
     "category": "Productivity",

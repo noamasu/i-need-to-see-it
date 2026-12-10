@@ -1,7 +1,7 @@
 {
   "name": "i-need-to-see-it",
   "version": "0.1.0",
-  "description": "See how code works: an interactive page of what talks to what, stepped through over time and built from the real code at a pinned ref.",
+  "description": "See how a feature works: an interactive page of what talks to what, stepped through over time and built from the real code at a pinned ref.",
   "author": {
     "name": "Noam Assouline",
     "url": "https://github.com/noamasu"

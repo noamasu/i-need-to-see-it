@@ -1,7 +1,31 @@
 # Anatomy of an explainer page
 
-How `assets/template.html` works. A new page changes the drawing and the data, not
-the engine. `snapshot-flows.html` was written before the template and shows the same
+How `assets/template.html` works. A page is the template with ten places filled in:
+the drawing, the data and the texts. The rest, the CSS and the engine, stays as it
+is, so nobody needs to read it.
+
+The template marks each of the ten places with two comment lines, `part: <name>` and
+`end part`. `scripts/build.py init <dir>` writes them out as files under
+`<dir>/parts/`, and `build.py page <dir> <out.html>` puts the edited files back:
+
+| Part | What it is on the page |
+|---|---|
+| `title.txt` | the browser tab's title, 2 to 4 words |
+| `head.html` | the viewport meta; a style adds its font links here |
+| `style.css` | CSS for this page only; a style's `:root` blocks go at its top |
+| `header.html` | the top of the page: the eyebrow (the small line above the title), the title and the lede |
+| `intro.html` | the Background view (section 1); empty in presentation mode |
+| `scene.svg` | the drawing (sections 3, 4 and 8) |
+| `takes-note.html` | the last sentences of the note under the timeline: what the Takes line and its tones mean on this page |
+| `compare.html` | the side-by-side view (section 6) |
+| `foot.html` | the line at the bottom of the page: the repo, commit and date the page follows, the releases it applies to, the main files, the design doc, PR or ticket |
+| `data.js` | the data, from `REPO` to `LANES`: state, steps, facts, lanes, and the detailed mode's objects (sections 2 and 10) |
+
+A built page keeps the marks, so `build.py parts <page> <dir>` gives its parts back,
+for example to reuse its drawing. The engine hands its data to `window.__page`, for
+`scripts/check.js` and for the browser console.
+
+`snapshot-flows.html` was written before the template and shows the same
 ideas with an engine written for that page alone; `snapshot-flows-detailed.html`
 shows the detailed mode.
 
@@ -204,9 +228,11 @@ get a halo (`paint-order: stroke` in the background color), as `io-label` and
 
 - `scripts/shoot.sh <page.html> <flow/step> [out.png]` renders the page as the
   Artifact host serves it: it wraps the fragment in a document skeleton, opens the
-  hash and saves a PNG. Add `SIZE=390,1800` for phone width and `DARK=1` for dark
-  mode. Look at each PNG with
+  hash and saves a PNG. Add `SIZE=390,1800` for phone width, `DARK=1` for dark
+  mode and `SCROLL=1000` for the next 1000 px of a tall view. Look at each PNG with
   Read.
+- `scripts/check.py <page.html>` walks every step in light, in dark and at 390 px
+  and prints what it can measure, with the steps it shows on. Run it before shooting.
 - `scripts/standalone.sh <page.html> <out.html>` makes the file that opens from disk.
   The page itself stays a fragment (what the Artifact tool publishes); the template's
   own `[hidden]` rule keeps the views from stacking when the fragment is opened
@@ -225,7 +251,7 @@ get a halo (`paint-order: stroke` in the background color), as `io-label` and
   labels short anyway: a wide pill hides what it crosses.
 - Text that overflows the narration on a busy step: trim the body, not the facts.
 - After changing an element, check a step where it is visible, not only step 1.
-- `grep -n TODO` must come back empty before publishing.
+- No TODO may be left before publishing; `check.py` reports them.
 
 ## 10. Detailed mode: `API`, `SURFACE` and `YAML`
 

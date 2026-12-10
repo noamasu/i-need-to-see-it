@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="i-need-to-see-it">
+  <title>i-need-to-see-it</title>
+  <rect x="1.5" y="1.5" width="253" height="253" rx="57" fill="#0F172A" stroke="#2A3648" stroke-width="3"/>
+
+  <!-- upper lid: a control arrow from the left box to the right box -->
+  <path d="M48,95 C96,56 144,50.8 192,79.2" fill="none" stroke="#F1F5F9" stroke-width="11" stroke-linecap="round"/>
+  <polygon points="208,90 181.6,85.2 196,66" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- lower lid: a data arrow back, drawn as moving dots like on the pages -->
+  <path d="M194.4,143.1 C150.9,172.7 107.5,174.6 64,148.8" fill="none" stroke="#F0655A" stroke-width="11" stroke-linecap="round" stroke-dasharray="0.1 19.8"/>
+  <polygon points="48,138 74.4,142.8 60,162" fill="#F0655A" stroke="#F0655A" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- the two components -->
+  <rect x="25" y="95" width="38" height="38" rx="10" fill="#1E293B" stroke="#F1F5F9" stroke-width="9"/>
+  <rect x="193" y="95" width="38" height="38" rx="10" fill="#1E293B" stroke="#F1F5F9" stroke-width="9"/>
+
+  <!-- the eye -->
+  <circle cx="128" cy="114" r="31" fill="#4FB3B3"/>
+  <circle cx="128" cy="114" r="13.3" fill="#0F172A"/>
+  <circle cx="138.2" cy="103.8" r="5.3" fill="#F1F5F9"/>
+
+  <!-- the step rail, on step 2 -->
+  <rect x="72" y="192" width="22" height="10" rx="5" fill="#64748B"/>
+  <rect x="102" y="192" width="22" height="10" rx="5" fill="#F1F5F9"/>
+  <rect x="132" y="192" width="22" height="10" rx="5" fill="#64748B"/>
+  <rect x="162" y="192" width="22" height="10" rx="5" fill="#64748B"/>
+</svg>

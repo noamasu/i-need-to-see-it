@@ -26,7 +26,9 @@ understanding what talks to what, in what order, with what effect:
 
 `references/snapshot-flows.html` is the bar: its density, wording and look are the
 standard. `references/snapshot-flows-detailed.html` is the same subject in detailed
-mode. Read the first in full before designing a new page.
+mode. Before designing a new page, read the first from its scene to the end of its
+steps: `sed -n '/<div class="page">/,/^  const BADGE/p' references/snapshot-flows.html`.
+Skip its CSS and engine: they were written for that page, before the template.
 
 Flags, anywhere in the ask:
 
@@ -39,6 +41,12 @@ Flags, anywhere in the ask:
 | `--ref <sha, tag or branch>` | the ref to read at |
 | `--for qe` / `--for dev` | the audience; QE pages name what to observe and assert at each step |
 | `--learning` / `--presentation` | the mode (`references/modes.md`): learning opens on a Background tab and keeps full texts; presentation drops it and trims every step to what fits a projector |
+
+**Keep the run on disk.** Make `<dir>`, a folder for the page in the scratchpad, and
+write each thing down as soon as it is settled: the answers to the questions, the
+ref, the cast and the steps in `<dir>/notes/design.md`, the event list in
+`<dir>/notes/events.md`, the page in `<dir>/parts/`. A long run gets compacted; after
+that, read these files, not the code, the template or the references again.
 
 ## 1. Read the ask
 
@@ -127,12 +135,18 @@ number on it must be true of the code at one ref.
 
 ## 4. Gather the facts
 
-Walk the one concrete example through the code and write an event list, one line per
-moment: who acts and the call it makes; what changes in the cluster, on the node, in
-the storage; what a user could observe (phase, condition, event, file); every number
-with its file:line. `references/casting.md` section 3 says where to look: the
-trigger, admission and defaulting, the watchers and their reconcile, the node agents,
-the calls across processes, the data, the waits, the failure branches.
+Walk the one concrete example through the code and write an event list in
+`notes/events.md`, one line per moment: who acts and the call it makes; what changes
+in the cluster, on the node, in the storage; what a user could observe (phase,
+condition, event, file); every number with its file:line. `references/casting.md`
+section 3 says where to look: the trigger, admission and defaulting, the watchers
+and their reconcile, the node agents, the calls across processes, the data, the
+waits, the failure branches.
+
+Read in batches: one `git grep -n` for every name you are after, then every range in
+one `scripts/ranges.sh <repo> <ref> <path>:<from>-<to>,… <path>:/<regex>/` call (a
+`/regex/` prints the whole function). Send calls that do not depend on each other in
+one message: every round trip re-reads the whole conversation.
 
 Reason from what one reconcile pass can observe; absence is never proof. A retry
 loop is one step with the backoff in the note. When the code surprises you or looks
@@ -141,7 +155,7 @@ snapshot page found a real gap in the freeze budget this way.
 
 ## 5. Design before drawing
 
-Settle these in a few lines before writing the page (`references/casting.md`
+Settle these in `notes/design.md` before writing the page (`references/casting.md`
 sections 4 to 6 have the rules and the idioms):
 
 - **The cast**, about 5 to 9 boxes, each earning its place by acting, holding state
@@ -168,7 +182,12 @@ sections 4 to 6 have the rules and the idioms):
 Call Artifact `quickstart` with intent `other` before writing the page: the Artifact
 tool asks for it once per new artifact. The template already meets the page contract.
 
-Copy `assets/template.html` into the scratchpad as `<slug>.html`.
+A page is the template with ten places filled in. `scripts/build.py init <dir>`
+writes those places as files under `<dir>/parts/` (`references/anatomy.md` lists
+them), and `scripts/build.py page <dir> <dir>/<slug>.html` puts them back. Edit the
+parts, not the template, and don't read the template: its CSS and engine stay as
+they are, anatomy.md is their contract, and `grep -n` finds a detail it leaves out.
+
 - **What it gives you:** the look and a generic, data-driven engine. The scene's
   pieces are roles (a frame, a workload, a state badge, a "uses" strip, a band, an
   external object, the new object, data and control arrows, a named transition, a bug
@@ -178,17 +197,21 @@ Copy `assets/template.html` into the scratchpad as `<slug>.html`.
 - **Before editing,** read `references/anatomy.md`: the engine, the scene vocabulary,
   the tones and the traps.
 - **Reuse earlier drawings.** When a page in the pool already draws the same
-  components, reuse that drawing so the series looks like one family.
+  components, reuse that drawing so the series looks like one family:
+  `scripts/build.py parts <pool page> <another dir>` takes it apart, so you read its
+  scene and data, not the whole page. A page built before the template marked its
+  parts has none: take its drawing with `sed -n '/<svg id="scene"/,/<\/svg>/p'`.
 - **Detailed mode:** fill `API`, `SURFACE` and `YAML` as `references/detailed.md`
   says, from the same event list: every field, condition, reason, annotation,
   finalizer, event, guard and constant the flow touches, per step only what changes,
   and per object its whole manifest as deltas, so the drawer can show the old value
   next to the new one. A subject with two parts gets two groups on the surface.
 - **Style:** the default is plain, as the template ships. For `--style redhat` or a
-  saved style, replace the `:root` block, add the font links and adjust `rx` as the
-  style file says. For a file the user
-  brings, learn the style first (`references/styles/README.md`), save it under
-  `references/styles/<name>.md`, then apply it and say it was saved.
+  saved style, put its `:root` and `:root[data-dark]` blocks at the top of
+  `parts/style.css` (they come after the template's and win), its font links in
+  `parts/head.html`, and adjust `rx` in `parts/scene.svg` as the style file says.
+  For a file the user brings, learn the style first (`references/styles/README.md`),
+  save it under `references/styles/<name>.md`, then apply it and say it was saved.
 - **Dark mode:** every page keeps the template's Dark switch (key D), the round on/off
   switch at the top right above Present, and its style's dark set, whatever the mode or
   style. Pages open light and the viewer switches, so a page looks the same on every
@@ -220,7 +243,15 @@ The rest of the page:
 
 ## 7. Look at it
 
-Render it with `scripts/shoot.sh`, and look at each PNG with Read.
+First run `scripts/check.py <page>` and fix each finding, or know why it is fine. It
+walks every step in light, in dark and at 390 px, and measures what the list below
+can measure: text off the scene, wider than its box or on other text, arrow ends on
+no box, black markers, faint text, light surfaces in dark, a page wider than a
+phone, ids and keys the scene lacks, script errors, TODOs.
+
+Then render it with `scripts/shoot.sh`, and look at each PNG with Read. Shoot a view
+taller than the window as 1000 px tiles (`SCROLL=1000`, `SCROLL=2000`, …): a tall
+PNG is scaled down before you see it, and its text can't be read.
 
 Render at least:
 - the busiest steps of every flow;
@@ -243,15 +274,15 @@ Look for:
 - a drawer line whose old value is not what the previous step set;
 - an object that is not whole in the drawer's Everything mode.
 
-`grep -n TODO` must come back empty.
+No TODO may be left: `check.py` reports them.
 
 ## 8. Deliver
 
-1. Publish the scratchpad file with Artifact (icon `diagram`, a one-sentence
+1. Publish the built page, `<dir>/<slug>.html`, with Artifact (icon `diagram`, a one-sentence
    description). The artifact is private until the user shares it; never share or
    pin it unasked. Without an Artifact tool, the local file is the deliverable.
 2. Always write the standalone local file, whether or not the Artifact was published:
-   `scripts/standalone.sh <slug>.html "$(scripts/pool.sh)/visual/YYYY-MM-DD-<slug>.html"`.
+   `scripts/standalone.sh <dir>/<slug>.html "$(scripts/pool.sh)/visual/YYYY-MM-DD-<slug>.html"`.
    The pool is the folder the user chose on first use (section 1); `pool.sh set`
    created it with a README.md holding a "## Visual explainers" section.
 3. Add a line to that section, newest first:
